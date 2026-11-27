@@ -1,5 +1,7 @@
 ## Práctica 5. Biometría: Detección y caracterización de caras
 
+Autores: José Miguel Ojeda Hernández (GitHub: https://github.com/JoseOjeda14) y Yenedey Morán Delgado (GitHub: https://github.com/Yenedey36)
+
 # Prototipo 1: Filtro Facial Interactivo en Tiempo Real mediante Biometría y Machine Learning
 
 Este proyecto implementa un sistema de realidad aumentada facial en tiempo real utilizando visión por computador y modelos de aprendizaje automático propios entrenados desde cero. A partir de la detección facial y de puntos clave (*landmarks*) con **MTCNN**, el sistema clasifica el estado de la boca y los ojos del usuario para superponer múltiples capas gráficas dinámicas con transparencia.
@@ -147,6 +149,15 @@ if vy1 >= 0 and vy1 + vegeta_redim.shape[0] < frame.shape[0]:
 ### Controles en Ejecución
 * **`e`**: Activa / desactiva la superposición de los filtros y la inferencia de los modelos.
 
+
+### Vídeo de ejemplo:
+
+
+
+https://github.com/user-attachments/assets/e40d7ebe-807b-4b17-8a30-b1ed88159c3c
+
+
+
 # Prototipo 2: Juego Facial Interactivo (MediaPipe)
 
 ### ¿En qué consiste?
@@ -174,3 +185,11 @@ El prototipo utiliza el modelo **`FaceLandmarker`** de MediaPipe (`face_landmark
 | **Esquivar bomba** | Mantener la boca cerrada o apartar la cara |
 | **Reiniciar partida** | Tecla `r` |
 | **Salir** | Tecla `Esc` |
+
+
+### Vídeo de ejemplo:
+
+
+
+https://github.com/user-attachments/assets/effd0a76-8998-4b9b-85bb-874cd1bd58a7
+
