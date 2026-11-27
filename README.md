@@ -146,3 +146,31 @@ if vy1 >= 0 and vy1 + vegeta_redim.shape[0] < frame.shape[0]:
 
 ### Controles en Ejecución
 * **`e`**: Activa / desactiva la superposición de los filtros y la inferencia de los modelos.
+
+# Prototipo 2: Juego Facial Interactivo (MediaPipe)
+
+### ¿En qué consiste?
+Es un minijuego en tiempo real controlado únicamente con los gestos y el movimiento de la boca frente a la webcam:
+* Desde la parte superior de la pantalla caen **manzanas verdes** (+10 puntos) y **bombas negras** (-1 vida).
+* Un aro indicador sigue en todo momento la posición de la boca del jugador.
+* **Mecánica de reacción:** Al **abrir la boca**, el aro se agranda y cambia a color verde. Si una manzana toca el aro con la boca abierta, el jugador se la come y suma puntos. Si una bomba toca la boca abierta, pierde una vida; si mantiene la boca cerrada, las bombas no hacen daño.
+
+### Detalles Técnicos y Uso de Landmarks
+El prototipo utiliza el modelo **`FaceLandmarker`** de MediaPipe (`face_landmarker.task`) en modo `LIVE_STREAM` sobre el flujo de vídeo de OpenCV:
+* **Seguimiento de la boca:** Se calcula el punto medio entre el **landmark 13** (labio superior) y el **landmark 14** (labio inferior) de la malla facial de 468 puntos.
+* **Detección de apertura:** Se habilita `output_face_blendshapes=True` para leer el coeficiente `jawOpen`. Cuando supera el umbral `0.25`, se activa el estado de boca abierta.
+* **Mejoras de robustez:**
+  * Los objetos se generan en la zona central de la pantalla (entre el 25% y el 75% del ancho) para evitar giros bruscos de perfil que dificulten el seguimiento.
+  * Se ajustan `min_face_detection_confidence=0.3` y `min_tracking_confidence=0.3` para mantener la detección estable al moverse.
+  * Se conserva la última posición válida de la boca (`boca_x, boca_y`) para evitar parpadeos si se pierde el rostro durante un fotograma.
+  * El script incluye descarga automática del archivo `face_landmarker.task` si no se encuentra en el directorio local.
+
+### Controles
+
+| Acción | Control |
+| :--- | :--- |
+| **Mover el aro** | Mover la cabeza / boca frente a la webcam |
+| **Comer fruta** | Abrir la boca (`jawOpen > 0.25`) |
+| **Esquivar bomba** | Mantener la boca cerrada o apartar la cara |
+| **Reiniciar partida** | Tecla `r` |
+| **Salir** | Tecla `Esc` |
